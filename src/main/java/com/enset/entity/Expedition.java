@@ -55,7 +55,7 @@ public class Expedition implements IObservableExpedition {
     public double estimerCout() {
         double somme = 0;
         for (Trancon trancon : itineraire) {
-            somme += trancon.getCout();
+            somme += trancon.calculerCout();
         }
         return somme;
     }

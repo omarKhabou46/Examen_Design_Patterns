@@ -1,17 +1,33 @@
 package com.enset;
 
+import com.enset.entity.Colis;
+import com.enset.entity.Expedition;
+import com.enset.entity.Site;
+import com.enset.entity.Trancon;
+import com.enset.entity.enumeration.TypeSite;
+import com.enset.observer.InfoClient;
+import com.enset.observer.Observer;
+import com.enset.observer.TableauDeBoard;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Trancon trancon = new Trancon(90,
+                new Site("site1", "Marrakech", TypeSite.DEPOT),
+                new Site("site2", "Kenitra", TypeSite.CENTRE_TRIE));
+        Trancon trancon1 =  new Trancon(80,
+                new Site("site1", "Kenitra", TypeSite.CENTRE_TRIE),
+                new Site("site2", "CasaBlanca", TypeSite.POINT_RELAIS));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Expedition expedition = new Expedition("ex1", new Colis("colis1", 200));
+        expedition.addTrancon(trancon);
+        expedition.addTrancon(trancon1);
+        trancon.setExpedition(expedition);
+        trancon1.setExpedition(expedition);
+
+        Observer observer = new InfoClient();
+        expedition.addObserver(observer);
+        expedition.expedier();
     }
 }
