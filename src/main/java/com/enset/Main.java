@@ -27,5 +27,9 @@ public class Main {
         Observer observer = new InfoClient();
         expedition.addObserver(observer);
         expedition.expedier();
+
+        System.out.println(expedition);
+        expedition.expedier();
+        System.out.println(expedition);
     }
 }
