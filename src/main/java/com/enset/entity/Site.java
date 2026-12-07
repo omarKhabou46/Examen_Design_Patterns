@@ -36,4 +36,13 @@ public class Site {
     public void setType(TypeSite type) {
         this.type = type;
     }
+
+    @Override
+    public String toString() {
+        return "Site{" +
+                "code='" + code + '\'' +
+                ", nom='" + nom + '\'' +
+                ", type=" + type +
+                '}';
+    }
 }

@@ -58,4 +58,15 @@ public class Trancon {
     public void calculerCout() {
         cout = tarificationPolitique.calculerTarif(expedition.getColis().getPoids(), distance);
     }
+
+    @Override
+    public String toString() {
+        return "Trancon{" +
+                "distance=" + distance +
+                ", cout=" + cout +
+                ", siteDepart=" + siteDepart +
+                ", siteArrivee=" + siteArrivee +
+                ", tarificationPolitique=" + tarificationPolitique +
+                '}';
+    }
 }
