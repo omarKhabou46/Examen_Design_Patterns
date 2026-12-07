@@ -9,8 +9,6 @@ import com.enset.observer.InfoClient;
 import com.enset.observer.Observer;
 import com.enset.observer.TableauDeBoard;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         Trancon trancon = new Trancon(90,
