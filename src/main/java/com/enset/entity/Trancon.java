@@ -10,6 +10,8 @@ public class Trancon {
     private Expedition expedition;
     private ITarificationPolitique tarificationPolitique = new StandardTarification();
 
+    public Trancon() {
+    }
 
     public Trancon(double distance, Site siteDepart, Site siteArrivee) {
         this.distance = distance;
