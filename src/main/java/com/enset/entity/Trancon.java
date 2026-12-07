@@ -1,10 +1,16 @@
 package com.enset.entity;
 
+import com.enset.strategy.ITarificationPolitique;
+import com.enset.strategy.StandardTarification;
+
 public class Trancon {
     private double distance;
     private double cout;
     private Site siteDepart;
     private Site siteArrivee;
+    private Expedition expedition;
+    private ITarificationPolitique tarificationPolitique = new StandardTarification();
+
 
     public Trancon(double distance, double cout, Site siteDepart, Site siteArrivee) {
         this.distance = distance;
@@ -43,5 +49,13 @@ public class Trancon {
 
     public void setSiteArrivee(Site siteArrivee) {
         this.siteArrivee = siteArrivee;
+    }
+
+    public void setExpedition(Expedition expedition) {
+        this.expedition = expedition;
+    }
+
+    public void calculerCout() {
+        cout = tarificationPolitique.calculerTarif(expedition.getColis().getPoids(), distance);
     }
 }
