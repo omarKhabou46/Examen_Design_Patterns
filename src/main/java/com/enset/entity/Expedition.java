@@ -1,6 +1,7 @@
 package com.enset.entity;
 
 import com.enset.entity.enumeration.EtatExpedition;
+import com.enset.exception.ItiniraireInchangeable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +10,7 @@ public class Expedition {
     private String id;
     private EtatExpedition etat;
     private Colis colis;
-    private List<Trancon> itinéraire = new ArrayList<>();
+    private List<Trancon> itineraire = new ArrayList<>();
 
     public Expedition(String id, Colis colis) {
         this.id = id;
@@ -42,6 +43,17 @@ public class Expedition {
     }
 
     public void addTrancon(Trancon trancon) {
-        itinéraire.add(trancon);
+        if(etat != EtatExpedition.PREPARATION) {
+            throw new ItiniraireInchangeable("impossible de changer l'itineraire");
+        }
+        itineraire.add(trancon);
+    }
+
+    public double estimerCout() {
+        double somme = 0;
+        for (Trancon trancon : itineraire) {
+            somme += trancon.getCout();
+        }
+        return somme;
     }
 }
